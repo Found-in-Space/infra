@@ -9,7 +9,7 @@ terraform {
 
     aws = {
       source  = "hashicorp/aws"
-      version = "~> 5.0"
+      version = "~> 6.52"
     }
   }
 }
@@ -261,7 +261,7 @@ resource "aws_lambda_function" "location_api" {
   description   = "Return CloudFront's approximate viewer location without exposing the viewer IP."
   role          = aws_iam_role.location_api.arn
   handler       = "location-api-v1.handler"
-  runtime       = "nodejs22.x"
+  runtime       = "nodejs24.x"
   architectures = ["arm64"]
   memory_size   = 128
   timeout       = 3
